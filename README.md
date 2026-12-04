@@ -7,6 +7,11 @@ Agent skills and related tooling.
 | Skill | What it does |
 | --- | --- |
 | [`help-me-implement`](help-me-implement/SKILL.md) | Runs an end-to-end implementation workflow: a spec locked by interview, agents that implement and commit, parallel reviews, Bugbot and security checks, then format, lint, and test. |
+| [`grill-me`](grill-me/SKILL.md) | Interviews you one question at a time to sharpen a plan or design (`/grill-me`). |
+| [`implement`](implement/SKILL.md) | Implements work from a spec or tickets, using TDD where seams allow, then code-review and commit. |
+| [`tdd`](tdd/SKILL.md) | Red-green TDD reference: good tests, placement, anti-patterns, and the loop. |
+| [`code-review`](code-review/SKILL.md) | Parallel Standards and Spec review of a diff since a fixed point. |
+| [`SEEK-raise-pr`](SEEK-raise-pr/SKILL.md) | Creates or updates a GitHub PR from committed branch changes (SEEK conventions). |
 
 ### `help-me-implement` — check required skills
 
@@ -47,13 +52,17 @@ No output means every listed file is present. Bugbot and security review also ne
 
 ## Install
 
-Copy a skill directory into your Cursor skills folder:
+Copy skill directories into the path each workflow expects:
 
 ```bash
-cp -R help-me-implement ~/.cursor/skills/
+# Cursor skills folder
+cp -R help-me-implement grill-me SEEK-raise-pr ~/.cursor/skills/
+
+# User agents skills folder (used by help-me-implement subagents)
+cp -R implement tdd code-review ~/.agents/skills/
 ```
 
-Once this repo is published as a skills package, you can also install with:
+Or install from the public repo:
 
 ```bash
 npx skills add bosonseek/skills
