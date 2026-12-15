@@ -74,14 +74,6 @@ If `gh` is missing or not authenticated: stop and offer (A) `gh auth login` then
 6. **Emojis:** Add Unicode emojis to the body only, never the title (see [Emojis](#emojis)). Keep them purposeful — one emoji per section heading or bullet group, not every line.
 7. After create/update: print the PR URL as **plain text** and again as a **markdown link** (e.g. `[Open PR](https://github.com/org/repo/pull/23)`).
 
-## Talent Search Automat migration GIF
-
-When the pull request is part of the Talent Search Gantry-to-Automat migration in `talentsearch-systems`, use this GIF under the template's GIF heading. Do not pick a different one.
-
-```text
-https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTA3bTM5OTZmZG8xc21mYTRyYjRmaDFta2xkdmZtNmJyaHg0d3BrMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ybnrXkdf8jAxIkMuwr/giphy.gif
-```
-
 ## Assignee
 
 Use `@me` so `gh` resolves the user authenticated via `gh auth login` (no need to look up login manually).
