@@ -41,6 +41,16 @@ const skills = [
     paths: ['SKILL.md', 'agents/openai.yaml'],
   },
   {
+    dir: 'code-review-it',
+    name: 'code-review-it',
+    paths: [
+      'SKILL.md',
+      'references/agents.md',
+      'references/context.md',
+      'references/report.md',
+    ],
+  },
+  {
     dir: 'SEEK-raise-pr',
     name: 'SEEK-raise-pr',
     paths: ['SKILL.md'],
