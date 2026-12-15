@@ -12,13 +12,17 @@ read-only.
 
 | Step | `model` | Fallback |
 | --- | --- | --- |
-| 2.1 Implement | `claude-opus-5-5-medium` | `claude-opus-5-5-high` |
-| 2.2 Review — Gemini | `gemini-4-neon-medium` | `gemini-4-neon-high` |
-| 2.2 Review — Grok | `grok-4.7-medium` | `grok-4.7-high` |
-| 2.2 Review — GPT | `gpt-5.6-sol-medium` | none |
-| 2.3 Aggregate | `composer-2.5-fast` | `composer-2.5` |
-| 2.4 Bugbot, Security | `composer-2.5` | `composer-2.5-fast` |
-| 2.5 Optimise | `claude-opus-5-5-medium` | `claude-opus-5-5-high` |
+| 2.1 Implement | `claude-opus-5-5-high` | `gpt-6.3-astra-high` |
+| 2.2 Review — Gemini | `gemini-4-neon-high` | `gemini-4-neon-medium` |
+| 2.2 Review — Grok | `grok-4.7-high` | `grok-4.7-medium` |
+| 2.2 Review — GPT | `gpt-6.3-astra-high` | `gpt-6.2-sol-high` |
+| 2.3 Aggregate | `claude-sonnet-5-5-medium` | `gpt-6.2-sol-medium` |
+| 2.4 Bugbot | `claude-sonnet-5-5-medium` | `composer-2.5` |
+| 2.4 Security | `claude-opus-5-5-high` | `gpt-6.3-astra-high` |
+| 2.5 Optimise | `claude-opus-5-5-high` | `gpt-6.3-astra-high` |
+
+Every dispatch below takes its `model` from this table; the table is the only place a slug
+lives.
 
 A dispatch that rejects its model retries once on the fallback and the ledger notes the swap.
 Both refused, or no fallback, means the ceiling applies — escalate rather than trying a third
@@ -30,7 +34,7 @@ From 2.2 on, the diff is `git diff <fixed-point>...HEAD` and the commit list is
 
 ## 2.1 Agent 1 — implement
 
-One `Task`: `subagent_type: "generalPurpose"`, `model: "claude-opus-5-5-medium"`,
+One `Task`: `subagent_type: "generalPurpose"`, `model` from the 2.1 row,
 `run_in_background: false`, `description: "Implement {slug}"`. It sees none of this
 conversation:
 
@@ -89,7 +93,7 @@ The three reports go to 2.3 exactly as the reviewers wrote them.
 
 ### Cross-check and merge
 
-One `Task`: `subagent_type: "generalPurpose"`, `model: "composer-2.5-fast"`,
+One `Task`: `subagent_type: "generalPurpose"`, `model` from the 2.3 row,
 `run_in_background: false`, `description: "Aggregate {slug} reviews"`, carrying the repo path,
 the spec file path, the diff command, and the three reports verbatim, each labelled with its
 model:
@@ -150,13 +154,13 @@ the review fixes. Both use `Diff: branch changes`.
 ### Bugbot
 
 `/review-bugbot`: exactly one `bugbot` subagent, `description: "Bugbot"`,
-`model: "composer-2.5"`, `run_in_background: false`.
+`model` from the 2.4 Bugbot row, `run_in_background: false`.
 
 ### Security
 
 `/review-security`: exactly one `security-review` subagent,
 `description: "Security Review"`, `subagent_type: "security-review"`,
-`model: "composer-2.5"`, `run_in_background: false`. It computes the diff itself from the
+`model` from the 2.4 Security row, `run_in_background: false`. It computes the diff itself from the
 repository path, so hand it the path rather than a diff.
 
 ### Merge
@@ -172,7 +176,7 @@ else in the list, and they go to the user by name even when 2.5 fixes them.
 ## 2.5 Agent 3 — optimise
 
 Empty findings list? Say so and move to Verify. Otherwise one `Task`:
-`subagent_type: "generalPurpose"`, `model: "claude-opus-5-5-medium"`,
+`subagent_type: "generalPurpose"`, `model` from the 2.5 row,
 `run_in_background: false`, `description: "Optimise {slug}"`, carrying the repo path, the
 spec file path, and the findings list verbatim:
 
